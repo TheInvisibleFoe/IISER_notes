@@ -149,6 +149,8 @@
 #let to =$-->$
 #let prod =$product$
 #let eps = $epsilon.alt$
+
+#let vhr = $vb(hat(r))$
 #let sigx = $upright(sans(sigma))_(x)$
 #let sigy = $upright(sans(sigma))_(y)$
 #let sigz = $upright(sans(sigma))_(z)$
@@ -161,6 +163,12 @@
 
 #let mU = $upright(sans(U))$
 #let mL = $upright(sans(L))$
+#let miz = $upright(sans(I))_(z)$
+#let mix = $upright(sans(I))_(x)$
+#let miy = $upright(sans(I))_(y)$
+#let mi1 = $upright(sans(vb(I)))^((1))$
+#let mi2 = $upright(sans(vb(I)))^((2))$
+#let vI = $vb(upright(sans(I)))$
 #let mm(a) = $upright(sans(#a))$
 
 #let dU = $dd(U)$

@@ -66,11 +66,12 @@
 
 #set math.equation(supplement:"Eq.")
 
-#lec("Prelims")
+#lec("Preliminaries")
 #include "lec01.typ"
 
 #pagebreak()
-#lec("Convex Intruders and Phase transitions.")
+#lec("Hamiltonians and their Couplings")
+#include "lec02.typ"
 
 // #show: appendix
 // #include "appendix.typ"
