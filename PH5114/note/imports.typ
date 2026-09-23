@@ -3,6 +3,9 @@
 #import "@preview/ctheorems:1.1.3": *
 #import "@preview/subpar:0.2.2"
 #import "@preview/i-figured:0.2.4"
+#import "@preview/equate:0.3.3": *
+#import "@preview/intextual:0.1.1":*
+
 #show: thmrules
 
 #import "@preview/codly:1.3.0": *
@@ -149,6 +152,7 @@
 #let to =$-->$
 #let prod =$product$
 #let eps = $epsilon.alt$
+#let ddot(a) = $dot.double(#a)$
 
 #let vhr = $vb(hat(r))$
 #let sigx = $upright(sans(sigma))_(x)$
@@ -183,6 +187,8 @@
 #let ss = $sigma$
 #let aa = $alpha$
 #let bb = $beta$
+
+#let do = $Delta_omega$
 
 
 // Define a macro to disable numbering in a section and exclude it

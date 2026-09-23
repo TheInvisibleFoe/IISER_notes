@@ -9,12 +9,22 @@
 #show: codly-init.with()
 #codly(languages: (python: (name: "Python", color: rgb("#006699"))))
 
+// #import "@preview/zebraw:0.6.3":*
+// #show: zebraw
+
 // No idea what this does, but it seems fancy.
 #show "Typst": fancy-typst
 #show "LaTeX": fancy-latex
 
 // Next line HAS to be HERE for ctheorems to work properly
 #show: thmrules
+
+// This line has to be here for intertext
+#show: intertext-rule
+
+// Sub numering with Equate
+// Problems with line spacing.
+// #show: equate.with(breakable: true, sub-numbering: false, number-mode: "label")
 
 // Document type for this template
 #show: tuw-thesis.with(
@@ -44,6 +54,7 @@
   context { heading(numbering:none, [Lecture #lec-counter.display(): #title], supplement : [Lec.]) }
 }
 
+// #codly(number-format: none)
 
 #v(2em)
 #figure(
@@ -73,6 +84,9 @@
 #lec("Hamiltonians and their Couplings")
 #include "lec02.typ"
 
+#pagebreak()
+#lec("Bloch Equations")
+#include "lec03.typ"
 // #show: appendix
 // #include "appendix.typ"
 #pagebreak()
