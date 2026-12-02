@@ -1,0 +1,345 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+
+\title{\textbf{Thermodynamics \& Probability} \\ \large (Shortened Notes)}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Thermodynamics}
+
+\textbf{Thermodynamics:} Phenomenological description of macroscopic systems. \\
+\textit{(Note: For a microscopic description, Statistical Mechanics bridges this.)}
+
+\begin{itemize}
+    \item \textbf{System:} Can be isolated thermally using \textit{adiabatic walls} (walls that do not allow transfer of heat).
+    \item \textbf{Equilibrium:} Macroscopic properties do not change over (observation) time.
+\end{itemize}
+
+\subsection*{0th Law}
+If two systems $A$ and $B$ are separately in equilibrium with a third system $C$, then $A$ is in equilibrium with $B$ (transitive nature). This implies the existence of \textbf{Temperature}.
+
+\subsection*{Ideal Gas Scale}
+\[
+PV = \text{const}
+\]
+\textit{Note:} This holds only in the limit such that the gas is dilute enough. (Why? Apparently it only makes sense in this limit because it is the ideal gas limit.)
+\[
+T(x) = 273.16 \lim \frac{(PV)_{\text{system}}}{(PV)_{\text{triple pt of water}}}
+\]
+\textit{(Margin note: this doesn't make sense without taking the ideal gas limit.)}
+
+\subsection*{1st Law}
+If the state of an otherwise adiabatically isolated system is changed by work, then the work is only a function of the initial and final points.
+
+This condition is violated when the adiabatic walls are replaced by \textit{diathermic walls} (walls that allow heat exchange). This results in the definition of heat.
+
+In differential form:
+\[
+dE(\vec{x}) = dW + dQ
+\]
+\begin{itemize}
+    \item Only true in equilibrium conditions.
+    \item $E$: Internal Energy.
+    \item $dW$ and $dQ$: Depend on the path taken.
+\end{itemize}
+
+\textbf{Quasi-Static:} Slow enough to maintain equilibrium at all points along the path.
+\[
+dW = \sum_i J_i \, dx_i
+\]
+where $J_i$ is the conjugate variable (e.g., $-P$) and $dx_i$ is some extrinsic/extensive variable (e.g., $V$). For example:
+\[
+dW = -P \, dV
+\]
+
+\subsection*{2nd Law}
+Two different but equivalent statements: by \textbf{Kelvin} and by \textbf{Clausius}.
+
+\begin{itemize}
+    \item \textbf{Kelvin:} No process is possible whose sole result is the complete conversion of heat to work.
+    \item \textbf{Clausius:} No process is possible whose sole result is the transfer of heat from a colder to a hotter body.
+\end{itemize}
+
+They are indeed equivalent, and the proof can be seen in either \textit{Blundell \& Blundell} or \textit{Zemansky and Dittman}.
+
+\textbf{Note:}
+\[
+K \iff C \iff \neg K \iff \neg C
+\]
+This just requires some engine construction and is straightforward.
+
+\subsection*{Carnot Engine}
+It is any engine that is:
+\begin{enumerate}
+    \item \textbf{Reversible:} Can work the same if input/output is reversed.
+    \item \textbf{Operates in cycles:} Start and end points are the same. Essentially, the engine returns to its original repeatable state.
+    \item \textbf{Two Temperatures:} All inputs/outputs occur at 2 temperatures ($T_H$ and $T_C$).
+\end{enumerate}
+
+\subsubsection*{Ideal Gas Carnot Cycle}
+\begin{center}
+\framebox{\parbox{0.85\textwidth}{
+\textbf{Diagram (Ideal Gas Carnot Cycle on $P$--$V$ plane):}
+\begin{itemize}
+    \item Vertical axis: Pressure $P$; Horizontal axis: Volume $V$.
+    \item Two isotherms: upper curve at temperature $T_H$, lower curve at temperature $T_C$.
+    \item Path $A \to B$: Isothermal expansion at $T_H$, absorbing heat $Q_H$.
+    \item Path $B \to C$: Adiabatic expansion from $T_H$ to $T_C$.
+    \item Path $C \to D$: Isothermal compression at $T_C$, rejecting heat $Q_C$.
+    \item Path $D \to A$: Adiabatic compression from $T_C$ to $T_H$.
+\end{itemize}
+}}
+\end{center}
+
+We also get adiabats from this. $BC$ and $DA$ are adiabatic paths (no heat exchange). In general:
+\[
+dQ = 0 = dE - dW = dE + P \, dV
+\]
+Let us take a monoatomic gas. We can see $E = \frac{3}{2} PV$, which gives:
+\[
+PV^{5/3} = \text{const} \quad \text{(for adiabatic paths)}
+\]
+In general, we don't care about the exact form of $E$ or $PV$.
+
+\subsubsection*{Carnot's Theorem}
+Of all engines operating between $T_H$ and $T_C$, the Carnot engine is the most efficient. \textit{(Read Blundell \& Blundell or Zemansky \& Dittman.)}
+
+\textbf{Corollary:} All Carnot engines running between $T_H$ and $T_C$ have the same efficiency.
+
+We can also use this efficiency between $T_H$ and $T_{\text{ref}}$ to create a temperature scale called the \textbf{thermodynamic temperature scale}.
+
+In this temperature scale, we take from composite Carnot systems:
+\[
+1 - \eta(T_1, T_3) = \bigl(1 - \eta(T_1, T_2)\bigr)\bigl(1 - \eta(T_2, T_3)\bigr)
+\]
+\[
+1 - \eta(T_1, T_3) = \frac{f(T_3)}{f(T_1)} \xrightarrow{\text{by convention}} \frac{T_3}{T_1}
+\]
+We must have this functional form. We also need to pick a reference temperature:
+\[
+T_{\text{triple pt}} = 273.16\text{ K}
+\]
+
+We want to find the form:
+\[
+dE = \underbrace{\sum_i J_i \, dx_i}_{\text{Work done}} + \underbrace{T \, dS}_{\text{Contribution due to heat}}
+\]
+\textit{(We construct this from the Clausius inequality.)}
+
+\subsection*{Clausius Theorem}
+For any arbitrary cyclic transformation over a path:
+\[
+\oint \frac{\delta Q}{T} \le 0
+\]
+where $\delta Q$ is the change in heat of the system and $T$ is the temperature. We find entropy from this.
+
+For any cyclic process:
+\[
+\oint \frac{dQ}{T(s)} \le 0
+\]
+where $dQ$ is the heat added/delivered to the system at each point at temperature $T(s)$.
+
+For a \textbf{reversible} transformation:
+\[
+\oint \frac{\delta Q_{\text{rev}}}{T} = 0
+\]
+\[
+\int_A^B \frac{dQ^{(1)}}{T^{(1)}} = \int_A^B \frac{dQ^{(2)}}{T^{(2)}}
+\]
+\[
+S(B) - S(A) = \int_A^B \frac{dQ_{\text{rev}}}{T}
+\]
+This only depends on the end points, provided the transformation is done reversibly.
+
+\[
+dE = \sum_i J_i \, dx_i + T \, dS = dW + dQ
+\]
+\textit{Note: Callen does a very nice job at describing the mathematical stuff of thermodynamics.}
+
+In general:
+\[
+\oint \frac{dQ}{T} \le 0 \implies T \, dS \ge dQ
+\]
+For adiabatic systems ($dQ = 0$):
+\[
+dS \ge 0
+\]
+An increase in entropy occurs when some internal constraint is removed. In equilibrium (limiting case), $dS = 0$. The approach to equilibrium gives the \textbf{arrow of time} (processes where $dS > 0$).
+
+\subsection*{Thermodynamic Potentials (Legendre Transforms of Energy)}
+
+\subsubsection*{Enthalpy ($H$)}
+Under $dQ = 0$ and $J_i = \text{const}$:
+\[
+dE \le d(J_i x_i) \implies d(E - J_i x_i) \le 0 \implies dH \le 0
+\]
+(Decrease in enthalpy in approach to equilibrium; refer to Callen.)
+\[
+dH(S, J_i) = T \, dS - x_i \, dJ_i
+\]
+
+\subsubsection*{Isothermal Process \& Helmholtz Free Energy ($F$)}
+At constant $T$, if $dW = 0$ (Isochoric):
+\[
+dQ \le T \, dS \implies dE \le d(TS) \implies d(E - TS) \le 0
+\]
+\textbf{Helmholtz Free Energy:}
+\[
+F = E - TS, \qquad F(x_i, T)
+\]
+\[
+dF = J_i \, dx_i - S \, dT
+\]
+
+\subsubsection*{Isobaric Process \& Gibbs Free Energy ($G$)}
+\[
+dQ \le T \, dS, \qquad dW \le J_i \, dx_i \implies dE \le d(TS + J_i x_i)
+\]
+\textbf{Gibbs Free Energy:}
+\[
+G = F - J_i x_i, \qquad G(T, J_i)
+\]
+\[
+dG = -S \, dT - x_i \, dJ_i, \qquad dG \le 0
+\]
+
+\subsection*{Chemical Work \& Grand Potential}
+\[
+dW_{\text{chemical}} = \sum_\alpha \mu_\alpha \, dN_\alpha \quad \text{(proportional to size of system)}
+\]
+\[
+dW_{\text{mech}} = \sum_i J_i \, dx_i
+\]
+\textit{(Again, refer to Callen for this part.)}
+
+\textbf{Grand Potential ($\mathcal{G}$):}
+\[
+\mathcal{G} = E - \mu_\alpha N_\alpha - TS
+\]
+\[
+d\mathcal{G} = -S \, dT + \sum_i J_i \, dx_i - N_\alpha \, d\mu_\alpha
+\]
+
+The First Law can be rewritten as:
+\[
+dE = T \, dS + J_i \, dx_i + \mu_\alpha \, dN_\alpha \quad \text{(True in general)}
+\]
+If we have a system which is \textbf{extensive}:
+\[
+E(\lambda S, \lambda x_i, \lambda N) = \lambda E(S, x_i, N)
+\]
+Then we have:
+\[
+E = TS + J_i x_i + \mu_\alpha N_\alpha \quad \text{(Only true for extensive systems)}
+\]
+
+\textbf{Gibbs--Duhem Rule (Gibbs' Rule):}
+\[
+S \, dT + x_i \, dJ_i + N_\alpha \, d\mu_\alpha = 0 \quad \text{(relates intensive properties)}
+\]
+Simplified case for an ideal gas:
+\[
+\mu(T, P) = \mu_0 + k_B T \ln P
+\]
+
+\subsection*{Maxwell's Relations}
+For some quantity $Q$, partial derivatives commute:
+\[
+\frac{\partial^2 Q}{\partial x \, \partial y} = \frac{\partial^2 Q}{\partial y \, \partial x}
+\]
+Using this, we obtain Maxwell's relations:
+\[
+\left(\frac{\partial S}{\partial J_i}\right)_T = \left(\frac{\partial x_i}{\partial T}\right)_J, \qquad
+\left(\frac{\partial T}{\partial x_i}\right)_S = \left(\frac{\partial J_i}{\partial S}\right)_x, \qquad
+\left(\frac{\partial \mu}{\partial P}\right)_{T, N} = \left(\frac{\partial V}{\partial N}\right)_{P, T}
+\]
+Similarly, a lot of relations can be derived.
+
+\subsection*{Stability Conditions}
+Let $\phi$ be the potential, where $J_i = \frac{\partial \phi}{\partial x_i}$. The Hessian $\frac{\partial^2 \phi}{\partial x_i \, \partial x_j}$ must be positive definite for minima conditions:
+\[
+\delta J_i = \sum_j \frac{\partial^2 \phi}{\partial x_i \, \partial x_j} \delta x_j
+\]
+\[
+\sum_{i, j} \frac{\partial^2 \phi}{\partial x_i \, \partial x_j} \delta x_i \, \delta x_j \ge 0
+\]
+At equilibrium, we must have:
+\[
+\delta T \, \delta S + \sum_i \delta x_i \, \delta J_i + \sum_\alpha \delta \mu_\alpha \, \delta N_\alpha \ge 0
+\]
+
+Stability conditions:
+\begin{enumerate}
+    \item $-\delta P \, \delta V \ge 0 \implies \left(\frac{\partial P}{\partial V}\right)_T \le 0$ (if $P = P(V)$).
+    \item \textbf{Compressibility:} $\kappa_T = -\frac{1}{V} \left(\frac{\partial V}{\partial P}\right)_T \ge 0$.
+    \item \textbf{Heat Capacity:}
+    \[
+    C_x = \left(\frac{\delta Q}{dT}\right)_x = T \left(\frac{\partial S}{\partial T}\right)_x \ge 0
+    \]
+    Also, we have $\left(\frac{\partial S}{\partial T}\right)_x \ge 0$.
+\end{enumerate}
+
+The stability conditions all stem from the problem of positive definiteness of the Hessian of the potential. Stability conditions must hold so as to not violate the 2nd Law.
+
+\subsection*{3rd Law}
+Calculate $\Delta S$ between $x_1$ and $x_2$ (same parameter):
+\[
+\Delta S_{x_1 \to x_2} = S(x_2, T) - S(x_1, T) = \int \frac{dQ_{\text{rev}}}{T}
+\]
+\[
+\lim_{T \to 0} \Delta S(T) = 0
+\]
+The entropy of all substances at $T = 0$ is the same universal constant and can be set to $0$. This is experimentally verified using allotropic states.
+
+\textbf{Consequences:}
+\begin{enumerate}
+    \item $\lim_{T \to 0} \Delta S(x, T) = 0 \implies \lim_{T \to 0} \left.\frac{\partial S}{\partial x}\right|_T = 0$.
+    \item \textbf{Expansivity:} $\alpha = \frac{1}{x} \left.\frac{\partial x}{\partial T}\right|_J = \frac{1}{x} \left.\frac{\partial S}{\partial J}\right|_T \to 0$ (measure of expansivity).
+    \item Unattainability of $T = 0$ by a finite set of steps.
+\end{enumerate}
+
+\textbf{Microscopic Origin of the Laws:}
+\begin{itemize}
+    \item \textbf{1st Law:} Conservation of Energy.
+    \item \textbf{2nd Law:} Large number of particles.
+    \item \textbf{3rd Law:} Uniqueness of ground state [QM].
+\end{itemize}
+
+\section*{Probability}
+
+\textbf{Definition [Random Variable]:} Let $X$ be a random variable (r.v.). $X$ has a set of possible outcomes, which can be discrete or continuous (e.g., velocity of a gas particle is continuous).
+
+Let $S$ be the \textbf{sample space} (set of all possible outcomes), and $E \subset S$ be an \textbf{event}.
+\begin{enumerate}
+    \item $p(E) \ge 0$ \quad (Positivity)
+    \item $p(A \text{ or } B) = p(A) + p(B)$ if $A \cap B = \emptyset$
+    \item $p(S) = 1$ \quad (Normalization)
+\end{enumerate}
+
+\subsection*{How to determine $p(\cdot)$?}
+\begin{enumerate}
+    \item \textbf{Objective (Experimental procedure):} Frequency of outcome in a large number of trials. This is a \textit{frequentist approach}.
+    \item \textbf{Subjective (Theoretical):} \textit{Bayesian approaches} are more intuitive, based on uncertainty among all outcomes. \textit{(We might test this out later.)}
+\end{enumerate}
+
+\subsection*{Continuous Random Variable}
+\begin{itemize}
+    \item \textbf{Cumulative Distribution Function (CDF or CPF):} $P(x) = \text{probability of outcome less than } x$.
+    \item \textbf{Probability Density Function (PDF):}
+    \[
+    p(x) = \frac{dP(x)}{dx}
+    \]
+    \textit{(Note: $p$ and $f$ are used interchangeably here.)}
+\end{itemize}
+
+\end{document}
